@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooted Notes | OSCP Prep Writeups</title>
+    <meta
+      name="description"
+      content="A friendly, distinctive OSCP prep blog for documenting Hack The Box writeups, methodology, and lessons learned."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top">
+          <span class="brand-mark">R</span>
+          <span>
+            <strong>Rooted Notes</strong>
+            <small>case-file blog for OSCP prep</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#top">Briefing</a>
+          <a href="#writeups">Case File</a>
+          <a href="#archive">Archive</a>
+          <a href="#about">Method</a>
+        </nav>
+
+        <div class="rail-card">
+          <span class="rail-label">Campaign</span>
+          <strong>OSCP 2026 / active prep</strong>
+          <p>One box, one clean debrief, one lesson worth revisiting before exam day.</p>
+        </div>
+
+        <div class="rail-card rail-card-checklist">
+          <span class="rail-label">Default flow</span>
+          <ul class="rail-list">
+            <li>Enumerate first and note only signals.</li>
+            <li>Explain foothold in plain English.</li>
+            <li>End every post with reusable takeaways.</li>
+          </ul>
+        </div>
+
+        <button class="focus-toggle" type="button" data-focus-toggle aria-pressed="false">
+          Open reader mode
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Rooted Notes / field manual</p>
+            <h1>Build a writeup archive that feels like a case file, not a template.</h1>
+            <p class="hero-text">
+              This version leans into an ops-desk layout: folder tabs, paper panels, and notebook
+              structure that makes each Hack The Box or Proving Grounds writeup feel intentional,
+              readable, and easy to review later.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#writeups">Read the sample writeup</a>
+              <a class="button button-secondary" href="#archive">Browse the box board</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Progress highlights">
+              <article class="metric-card">
+                <span>Cadence</span>
+                <strong>4 boxes / week</strong>
+                <small>steady repetition without turning notes into clutter</small>
+              </article>
+              <article class="metric-card">
+                <span>Format</span>
+                <strong>Recon to proof</strong>
+                <small>each writeup follows the same exam-friendly path</small>
+              </article>
+              <article class="metric-card">
+                <span>Reader experience</span>
+                <strong>Fast to skim</strong>
+                <small>summary first, evidence second, lesson last</small>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero-board" aria-label="Campaign board">
+            <article class="board-card board-card-primary">
+              <div class="board-header">
+                <p>Desk brief</p>
+                <span>current sprint</span>
+              </div>
+
+              <div class="progress-cluster">
+                <div class="progress-ring" aria-hidden="true">
+                  <div class="progress-ring-inner">
+                    <strong>12</strong>
+                    <span>boxes logged</span>
+                  </div>
+                </div>
+
+                <div class="progress-copy">
+                  <h2>Practice with intent. Publish like you mean to reuse it.</h2>
+                  <p>
+                    Treat each target like a working case file: service notes, foothold path,
+                    privesc chain, proof, and the lesson you want available at a glance later.
+                  </p>
+                </div>
+              </div>
+
+              <ul class="board-list">
+                <li>
+                  <span class="board-label">Next up</span>
+                  <strong>Windows AD pathing and lateral movement</strong>
+                </li>
+                <li>
+                  <span class="board-label">Rule</span>
+                  <strong>Publish within 24 hours of rooting the box</strong>
+                </li>
+                <li>
+                  <span class="board-label">Case format</span>
+                  <strong>Enumeration, foothold, privesc, proof, lessons</strong>
+                </li>
+              </ul>
+            </article>
+
+            <article class="board-card board-card-secondary">
+              <div class="mini-grid">
+                <div>
+                  <span>Platforms</span>
+                  <strong>HTB / PG / Lab rebuilds</strong>
+                </div>
+                <div>
+                  <span>Voice</span>
+                  <strong>Human-readable technical notes</strong>
+                </div>
+              </div>
+
+              <div class="path-strip" aria-hidden="true">
+                <span>Recon</span>
+                <span>Foothold</span>
+                <span>Pivot</span>
+                <span>Privesc</span>
+              </div>
+            </article>
+          </aside>
+        </section>
+
+        <section class="featured" id="writeups">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Featured drop</p>
+              <h2>Sample box writeup</h2>
+            </div>
+            <p class="section-copy">
+              The layout below is ready for your real writeups. For now, it includes one sample
+              HTB-style box with filler text so you can see how the reading flow works.
+            </p>
+          </div>
+
+          <div class="featured-grid">
+            <aside class="intel-card">
+              <div class="intel-topline">
+                <span class="status-pill">Sample post</span>
+                <span class="difficulty-pill">Linux / Medium</span>
+              </div>
+
+              <h3>HTB Atlas</h3>
+              <p class="intel-summary">
+                A fictional placeholder target used to demo the first writeup card. Swap this
+                content with your real notes once you start publishing your own box walkthroughs.
+              </p>
+
+              <dl class="meta-grid">
+                <div>
+                  <dt>Platform</dt>
+                  <dd>Hack The Box</dd>
+                </div>
+                <div>
+                  <dt>Focus</dt>
+                  <dd>Web enum + Linux privesc</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>User + root captured</dd>
+                </div>
+                <div>
+                  <dt>Published</dt>
+                  <dd>March 27, 2026</dd>
+                </div>
+              </dl>
+
+              <div class="chain-card">
+                <p class="chain-title">Attack chain</p>
+                <ul class="chain-list">
+                  <li>Port scan reveals HTTP and SSH.</li>
+                  <li>Subdirectory fuzzing exposes a dev panel.</li>
+                  <li>Weak upload validation leads to foothold.</li>
+                  <li>Sudo misconfiguration hands over root.</li>
+                </ul>
+              </div>
+
+              <div class="tool-badges">
+                <span>`nmap`</span>
+                <span>`ffuf`</span>
+                <span>`linpeas`</span>
+                <span>`sudo -l`</span>
+              </div>
+            </aside>
+
+            <article class="writeup-card">
+              <div class="writeup-header">
+                <div>
+                  <p class="eyebrow">Walkthrough tabs</p>
+                  <h3>Readable by default, deep when you need it</h3>
+                </div>
+                <p>
+                  Each section keeps the workflow tight so readers can skim the path quickly or
+                  slow down and study specific steps.
+                </p>
+              </div>
+
+              <div class="tab-switcher" role="tablist" aria-label="Writeup sections">
+                <button
+                  class="tab-button is-active"
+                  id="tab-overview-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="tab-overview"
+                  data-tab-target="overview"
+                >
+                  Overview
+                </button>
+                <button
+                  class="tab-button"
+                  id="tab-enum-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-enum"
+                  data-tab-target="enum"
+                >
+                  Enumeration
+                </button>
+                <button
+                  class="tab-button"
+                  id="tab-foothold-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-foothold"
+                  data-tab-target="foothold"
+                >
+                  Initial Access
+                </button>
+                <button
+                  class="tab-button"
+                  id="tab-privesc-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-privesc"
+                  data-tab-target="privesc"
+                >
+                  PrivEsc
+                </button>
+                <button
+                  class="tab-button"
+                  id="tab-lessons-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tab-lessons"
+                  data-tab-target="lessons"
+                >
+                  Lessons
+                </button>
+              </div>
+
+              <div class="tab-panels">
+                <section
+                  class="tab-panel is-active"
+                  id="tab-overview"
+                  role="tabpanel"
+                  aria-labelledby="tab-overview-button"
+                >
+                  <p>
+                    Atlas is a sample HTB-style Linux machine included as placeholder content for
+                    your first blog entry. The point of this section is to show how your future
+                    posts can open with a fast summary before diving into the full exploit chain.
+                  </p>
+                  <p>
+                    In a real writeup, this block is a good place for box metadata, a one-paragraph
+                    path summary, and a short note about what made the machine interesting from an
+                    OSCP perspective.
+                  </p>
+                  <div class="snippet-card">
+                    <p class="snippet-label">Opening command snapshot</p>
+                    <pre><code>nmap -sCV -T4 10.10.10.120
+ffuf -u http://atlas.htb/FUZZ -w common.txt
+ssh dev@atlas.htb</code></pre>
+                  </div>
+                </section>
+
+                <section
+                  class="tab-panel"
+                  id="tab-enum"
+                  role="tabpanel"
+                  aria-labelledby="tab-enum-button"
+                  hidden
+                >
+                  <p>
+                    Enumeration starts with the usual network sweep, but the writeup layout keeps
+                    the noise under control by separating raw findings from the actual signals that
+                    mattered. That way readers can understand your decision-making instead of just
+                    copying terminal output.
+                  </p>
+                  <p>
+                    Filler text example: a web service responds with a clean landing page, robots
+                    hints at a hidden directory, and directory brute forcing exposes a development
+                    area with an upload endpoint. A note under this section could explain why you
+                    prioritized the web path instead of chasing SSH immediately.
+                  </p>
+                </section>
+
+                <section
+                  class="tab-panel"
+                  id="tab-foothold"
+                  role="tabpanel"
+                  aria-labelledby="tab-foothold-button"
+                  hidden
+                >
+                  <p>
+                    The placeholder foothold here comes from weak file validation in the dev panel.
+                    In your real posts, this section can hold the exact exploit steps, screenshots,
+                    payload notes, and the small troubleshooting details that usually get lost in
+                    rushed notes.
+                  </p>
+                  <p>
+                    Because the UI is built around cards instead of one long stream, you can keep
+                    the exploit story readable even when you start adding command output, payload
+                    snippets, or screenshots for proof.
+                  </p>
+                </section>
+
+                <section
+                  class="tab-panel"
+                  id="tab-privesc"
+                  role="tabpanel"
+                  aria-labelledby="tab-privesc-button"
+                  hidden
+                >
+                  <p>
+                    Once a shell lands, the sample path pivots into routine Linux enumeration. A
+                    lightly misconfigured sudo entry allows a custom maintenance script to run as
+                    root, giving a clean privilege escalation route for the purposes of this demo.
+                  </p>
+                  <p>
+                    This is where your real blog can shine: store the privesc path in plain English,
+                    explain the logic behind the escalation, and leave yourself a quick exam-ready
+                    reminder for similar patterns later.
+                  </p>
+                </section>
+
+                <section
+                  class="tab-panel"
+                  id="tab-lessons"
+                  role="tabpanel"
+                  aria-labelledby="tab-lessons-button"
+                  hidden
+                >
+                  <p>
+                    The final section turns the box into a reusable lesson instead of a one-time
+                    solve. That matters a lot for OSCP prep because the real value is not just
+                    rooting the target, but recognizing the pattern faster the next time.
+                  </p>
+                  <ul class="lesson-list">
+                    <li>Document why you chose one branch of enumeration over another.</li>
+                    <li>Summarize the exploit chain in one sentence for quick review.</li>
+                    <li>Capture one lesson for foothold and one for privilege escalation.</li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="archive" id="archive">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Box board</p>
+              <h2>Archive-ready card layout</h2>
+            </div>
+            <p class="section-copy" id="filter-status" aria-live="polite">
+              Showing all cards. Use the filters to preview how your future archive can be grouped.
+            </p>
+          </div>
+
+          <div class="filter-row" role="toolbar" aria-label="Archive filters">
+            <button class="filter-chip is-active" type="button" data-filter="all">All</button>
+            <button class="filter-chip" type="button" data-filter="htb">HTB</button>
+            <button class="filter-chip" type="button" data-filter="linux">Linux</button>
+            <button class="filter-chip" type="button" data-filter="windows">Windows</button>
+            <button class="filter-chip" type="button" data-filter="oscp-like">OSCP-like</button>
+          </div>
+
+          <div class="archive-grid">
+            <article class="box-card" data-tags="htb linux oscp-like">
+              <div class="box-card-top">
+                <span class="box-label">Live sample</span>
+                <span class="box-date">Mar 2026</span>
+              </div>
+              <h3>HTB Atlas</h3>
+              <p>
+                Sample filler writeup card for your first post. A clean way to preview a box,
+                stack tags, and route the reader into the full breakdown.
+              </p>
+              <div class="box-tags">
+                <span>HTB</span>
+                <span>Linux</span>
+                <span>OSCP-like</span>
+              </div>
+            </article>
+
+            <article class="box-card box-card-placeholder" data-tags="windows ad oscp-like">
+              <div class="box-card-top">
+                <span class="box-label">Reserved</span>
+                <span class="box-date">Next slot</span>
+              </div>
+              <h3>Windows AD chain</h3>
+              <p>
+                Keep one card style ready for lab posts that focus on foothold, relay, movement,
+                and privilege escalation in an Active Directory path.
+              </p>
+              <div class="box-tags">
+                <span>Windows</span>
+                <span>AD</span>
+                <span>Draft</span>
+              </div>
+            </article>
+
+            <article class="box-card box-card-placeholder" data-tags="htb windows">
+              <div class="box-card-top">
+                <span class="box-label">Reserved</span>
+                <span class="box-date">Queue</span>
+              </div>
+              <h3>Client-side foothold</h3>
+              <p>
+                Another placeholder slot for when you want the archive to show a fuller mix of web,
+                Windows, and standalone OSCP-style practice boxes.
+              </p>
+              <div class="box-tags">
+                <span>HTB</span>
+                <span>Windows</span>
+                <span>Draft</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="workflow" id="about">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Publishing rhythm</p>
+              <h2>Notes that stay useful after the solve</h2>
+            </div>
+            <p class="section-copy">
+              The extra cards below round the homepage out and make the site feel like a serious
+              study hub rather than a one-off template.
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <h3>Writeup checklist</h3>
+              <p>Use the same post skeleton every time so your archive stays easy to compare.</p>
+              <ul class="workflow-list">
+                <li>Scan and summarize only the findings that mattered.</li>
+                <li>Explain the foothold in plain language before pasting commands.</li>
+                <li>End with one repeatable lesson worth reviewing later.</li>
+              </ul>
+            </article>
+
+            <article class="workflow-card">
+              <h3>Friendly reading flow</h3>
+              <p>
+                Tabs, concise summaries, and strong typography keep the site approachable for both
+                you and anyone else reading your posts.
+              </p>
+              <div class="workflow-meter" aria-hidden="true">
+                <span style="--fill: 86%">Scanability</span>
+                <span style="--fill: 78%">Depth</span>
+                <span style="--fill: 91%">Reusability</span>
+              </div>
+            </article>
+
+            <article class="workflow-card">
+              <h3>Box categories</h3>
+              <p>
+                Leave room for different kinds of practice so your site grows naturally with your
+                prep strategy.
+              </p>
+              <div class="category-pills">
+                <span>Linux privesc</span>
+                <span>Windows AD</span>
+                <span>Web exploitation</span>
+                <span>Buffer overflow notes</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Rooted Notes is a custom OSCP prep blog concept built like a readable field notebook.</p>
+        <a href="#top">Back to top</a>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
