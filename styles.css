@@ -811,21 +811,27 @@ main > section::after {
 }
 
 .tab-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.28rem;
-  padding-left: 0.5rem;
-  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding-left: 0;
+  margin-bottom: -1px;
+  align-items: end;
 }
 
 .tab-button {
-  padding: 0.85rem 1rem 0.95rem;
+  width: 100%;
+  min-height: 4.35rem;
+  padding: 0.85rem 0.8rem 0.95rem;
   color: #463a2c;
   background: #ccb287;
   border: 1px solid rgba(32, 26, 20, 0.18);
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
-  transform: translateY(10px);
+  font-size: 0.94rem;
+  line-height: 1.15;
+  text-align: center;
+  transform: translateY(8px);
 }
 
 .tab-button.is-active {
@@ -837,21 +843,15 @@ main > section::after {
 .tab-panels {
   position: relative;
   min-height: 380px;
-  padding: 1.35rem 1.35rem 1.35rem 4.7rem;
+  padding: 1.45rem 1.45rem 1.45rem 4.1rem;
   border: 1px solid var(--line-strong);
   border-radius: 0 14px 14px 14px;
   background:
     linear-gradient(90deg, rgba(182, 74, 43, 0.2) 0, rgba(182, 74, 43, 0.2) 2px, transparent 2px),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0,
-      transparent 31px,
-      rgba(49, 95, 93, 0.14) 31px,
-      rgba(49, 95, 93, 0.14) 32px
-    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 18%),
     var(--paper-soft);
-  background-position: 56px 0, 0 0, 0 0;
-  background-size: 100% 100%, 100% 32px, auto;
+  background-position: 48px 0, 0 0, 0 0;
+  background-size: 100% 100%, 100% 100%, auto;
 }
 
 .tab-panels::before {
@@ -859,7 +859,7 @@ main > section::after {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 3rem;
+  left: 2.5rem;
   width: 2px;
   background: rgba(182, 74, 43, 0.28);
 }
@@ -871,6 +871,8 @@ main > section::after {
 .tab-panel p {
   margin-bottom: 1rem;
   max-width: 76ch;
+  font-size: 1.04rem;
+  line-height: 1.85;
 }
 
 .snippet-card {
@@ -1188,26 +1190,22 @@ body.focus-mode .focus-toggle {
   }
 
   .tab-switcher {
-    padding-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tab-button {
-    flex: 1 1 calc(50% - 0.28rem);
+    min-height: 3.8rem;
+    transform: translateY(4px);
+  }
+
+  .tab-button:last-child {
+    grid-column: 1 / -1;
   }
 
   .tab-panels {
     padding: 1.1rem;
     border-radius: 14px;
-    background:
-      repeating-linear-gradient(
-        180deg,
-        transparent 0,
-        transparent 31px,
-        rgba(49, 95, 93, 0.14) 31px,
-        rgba(49, 95, 93, 0.14) 32px
-      ),
-      var(--paper-soft);
-    background-size: 100% 32px, auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 18%), var(--paper-soft);
   }
 
   .tab-panels::before {

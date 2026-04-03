@@ -52,8 +52,8 @@ filterButtons.forEach((button) => {
     if (filterStatus) {
       filterStatus.textContent =
         filter === "all"
-          ? "Showing all cards. Use the filters to preview how your future archive can be grouped."
-          : `Filtered to ${filter.replace("-", " ")} cards. Non-matching cards stay visible but fade back.`;
+          ? "All cards below summarize Twiggy from reconnaissance to root."
+          : `Showing Twiggy cards tagged ${filter.replace("-", " ")}. Non-matching cards stay visible but fade back.`;
     }
   });
 });

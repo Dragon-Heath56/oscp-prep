@@ -6,7 +6,7 @@
     <title>Rooted Notes | OSCP Prep Writeups</title>
     <meta
       name="description"
-      content="A friendly, distinctive OSCP prep blog for documenting Hack The Box writeups, methodology, and lessons learned."
+      content="Static OSCP prep blog documenting real OffSec Playground Practice writeups, methodology, and lessons learned."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -30,8 +30,8 @@
 
         <div class="rail-card">
           <span class="rail-label">Campaign</span>
-          <strong>OSCP 2026 / active prep</strong>
-          <p>One box, one clean debrief, one lesson worth revisiting before exam day.</p>
+          <strong>OSCP 2026 / first published case file live</strong>
+          <p>Twiggy is the first machine logged here, with one concise writeup focused on signal, exploit path, and exam-useful takeaways.</p>
         </div>
 
         <div class="rail-card rail-card-checklist">
@@ -52,33 +52,33 @@
         <section class="hero" id="top">
           <div class="hero-copy">
             <p class="eyebrow">Rooted Notes / field manual</p>
-            <h1>Build a writeup archive that feels like a case file, not a template.</h1>
+            <h1>One real machine, one clear writeup, one reusable lesson.</h1>
             <p class="hero-text">
-              This version leans into an ops-desk layout: folder tabs, paper panels, and notebook
-              structure that makes each Hack The Box or Proving Grounds writeup feel intentional,
-              readable, and easy to review later.
+              Rooted Notes is a static OSCP prep blog currently tracking real lab notes from OffSec
+              Playground Practice. The first live entry documents Twiggy, a Linux box solved by
+              identifying an exposed Salt API and turning that into direct root access.
             </p>
 
             <div class="hero-actions">
-              <a class="button button-primary" href="#writeups">Read the sample writeup</a>
-              <a class="button button-secondary" href="#archive">Browse the box board</a>
+              <a class="button button-primary" href="#writeups">Read the Twiggy writeup</a>
+              <a class="button button-secondary" href="#archive">View machine facts</a>
             </div>
 
             <div class="hero-metrics" aria-label="Progress highlights">
               <article class="metric-card">
-                <span>Cadence</span>
-                <strong>4 boxes / week</strong>
-                <small>steady repetition without turning notes into clutter</small>
+                <span>Published writeups</span>
+                <strong>1 case file</strong>
+                <small>Twiggy is the only live machine on the site right now</small>
               </article>
               <article class="metric-card">
-                <span>Format</span>
-                <strong>Recon to proof</strong>
-                <small>each writeup follows the same exam-friendly path</small>
+                <span>Open ports</span>
+                <strong>22, 80, 4505, 4506, 8000</strong>
+                <small>the decisive clue sits on the secondary web service, not the front page</small>
               </article>
               <article class="metric-card">
-                <span>Reader experience</span>
-                <strong>Fast to skim</strong>
-                <small>summary first, evidence second, lesson last</small>
+                <span>Exploit anchor</span>
+                <strong>Salt API 3000.1</strong>
+                <small>mapped to CVE-2020-11651 and CVE-2020-11652</small>
               </article>
             </div>
           </div>
@@ -93,32 +93,33 @@
               <div class="progress-cluster">
                 <div class="progress-ring" aria-hidden="true">
                   <div class="progress-ring-inner">
-                    <strong>12</strong>
-                    <span>boxes logged</span>
+                    <strong>01</strong>
+                    <span>live case file</span>
                   </div>
                 </div>
 
                 <div class="progress-copy">
-                  <h2>Practice with intent. Publish like you mean to reuse it.</h2>
+                  <h2>Twiggy is the current reference box for this blog.</h2>
                   <p>
-                    Treat each target like a working case file: service notes, foothold path,
-                    privesc chain, proof, and the lesson you want available at a glance later.
+                    The writeup records the real path used on the machine: enumerate all exposed
+                    services, identify the Salt API version on port 8000, abuse the SaltStack flaw,
+                    and convert that access into a stable root login over SSH.
                   </p>
                 </div>
               </div>
 
               <ul class="board-list">
                 <li>
-                  <span class="board-label">Next up</span>
-                  <strong>Windows AD pathing and lateral movement</strong>
+                  <span class="board-label">Machine</span>
+                  <strong>Twiggy from OffSec Playground Practice</strong>
                 </li>
                 <li>
-                  <span class="board-label">Rule</span>
-                  <strong>Publish within 24 hours of rooting the box</strong>
+                  <span class="board-label">Key clue</span>
+                  <strong>Port 8000 exposes salt-api and leaks the vulnerable version</strong>
                 </li>
                 <li>
-                  <span class="board-label">Case format</span>
-                  <strong>Enumeration, foothold, privesc, proof, lessons</strong>
+                  <span class="board-label">Finish</span>
+                  <strong>Root shell via SSH after modifying account access through Salt file write</strong>
                 </li>
               </ul>
             </article>
@@ -127,11 +128,11 @@
               <div class="mini-grid">
                 <div>
                   <span>Platforms</span>
-                  <strong>HTB / PG / Lab rebuilds</strong>
+                  <strong>OffSec Playground Practice</strong>
                 </div>
                 <div>
-                  <span>Voice</span>
-                  <strong>Human-readable technical notes</strong>
+                  <span>Reference</span>
+                  <strong>SaltStack 3000.1 / EDB 48421</strong>
                 </div>
               </div>
 
@@ -149,10 +150,10 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">Featured case file</p>
-              <h2>Twiggy main writeup</h2>
+              <h2>Twiggy writeup</h2>
             </div>
             <p class="section-copy">
-              This first published post covers Twiggy from OffSec Proving Grounds Practice in a
+              This first published post covers Twiggy from OffSec Playground Practice in a
               brief, screenshot-free format: overview, enumeration, exploitation path, privilege
               escalation, and lessons learned.
             </p>
@@ -174,7 +175,7 @@
               <dl class="meta-grid">
                 <div>
                   <dt>Platform</dt>
-                  <dd>OffSec PG Practice</dd>
+                  <dd>OffSec Playground Practice</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
@@ -196,7 +197,7 @@
                   <li>Scan highlights SSH, Mezzanine, Salt ports, and a second web service.</li>
                   <li>Header inspection on port 8000 reveals salt-api 3000.1.</li>
                   <li>Unauthenticated SaltStack abuse grants file read and file write as root.</li>
-                  <li>Stable access comes from writing root SSH access rather than chasing a shell.</li>
+                  <li>Modified account access is used to SSH in cleanly as root.</li>
                 </ul>
               </div>
 
@@ -286,7 +287,7 @@
                   aria-labelledby="tab-overview-button"
                 >
                   <p>
-                    Twiggy is an easy Linux machine from OffSec Proving Grounds Practice. The high
+                    Twiggy is an easy Linux machine from OffSec Playground Practice. The high
                     level path is simple: find the Salt API on the less obvious web port, confirm
                     the exposed version, and turn that unauthenticated access into a stable root
                     login.
@@ -300,8 +301,8 @@
                   <div class="snippet-card">
                     <p class="snippet-label">Quick recon snapshot</p>
                     <pre><code>nmap -p- -sC -sV TARGET
-curl -i http://TARGET:8000/anything
-ssh root@TARGET</code></pre>
+curl -i http://TARGET:8000/
+searchsploit saltstack 3000.1</code></pre>
                   </div>
                 </section>
 
@@ -336,15 +337,15 @@ ssh root@TARGET</code></pre>
                 >
                   <p>
                     The exploitation path is a SaltStack authentication bypass and remote code
-                    execution issue affecting the exposed version. In practice, the most reliable
-                    value is not a flashy shell, but the ability to read and write files on the box
-                    as the Salt master.
+                    execution issue affecting the exposed version, specifically CVE-2020-11651 and
+                    CVE-2020-11652. In practice, the most reliable value is not a flashy shell, but
+                    the ability to read and write files on the box as the Salt master.
                   </p>
                   <p>
-                    Reverse-shell attempts are not always the cleanest route on Twiggy. A steadier
-                    approach is to use the file-write capability to place a trusted SSH key or
-                    otherwise create a valid root login path, then move to SSH for a stable,
-                    interactive session.
+                    On Twiggy, the clean path is to use the file-write capability to modify account
+                    access, then authenticate over SSH. Community solves commonly add a new UID 0
+                    user or otherwise alter root-level credentials, which works because password
+                    authentication is enabled for SSH on the target.
                   </p>
                 </section>
 
@@ -394,11 +395,11 @@ ssh root@TARGET</code></pre>
         <section class="archive" id="archive">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Case board</p>
-              <h2>Current published entry</h2>
+              <p class="eyebrow">Machine facts</p>
+              <h2>What mattered on Twiggy</h2>
             </div>
             <p class="section-copy" id="filter-status" aria-live="polite">
-              Showing the current writeup card and future slots for later PG or HTB notes.
+              All cards below summarize the one live machine on the site from recon to root.
             </p>
           </div>
 
@@ -406,12 +407,12 @@ ssh root@TARGET</code></pre>
             <button class="filter-chip is-active" type="button" data-filter="all">All</button>
             <button class="filter-chip" type="button" data-filter="offsec">OffSec</button>
             <button class="filter-chip" type="button" data-filter="linux">Linux</button>
-            <button class="filter-chip" type="button" data-filter="easy">Easy</button>
+            <button class="filter-chip" type="button" data-filter="root">Root</button>
             <button class="filter-chip" type="button" data-filter="salt">Salt</button>
           </div>
 
           <div class="archive-grid">
-            <article class="box-card" data-tags="offsec linux easy salt">
+            <article class="box-card" data-tags="offsec linux salt root">
               <div class="box-card-top">
                 <span class="box-label">Live writeup</span>
                 <span class="box-date">Apr 2026</span>
@@ -428,37 +429,39 @@ ssh root@TARGET</code></pre>
               </div>
             </article>
 
-            <article class="box-card box-card-placeholder" data-tags="offsec windows">
+            <article class="box-card" data-tags="offsec linux salt">
               <div class="box-card-top">
-                <span class="box-label">Reserved</span>
-                <span class="box-date">Next slot</span>
+                <span class="box-label">Service map</span>
+                <span class="box-date">Recon</span>
               </div>
-              <h3>Windows note</h3>
+              <h3>Ports and version clues</h3>
               <p>
-                Leave room for a future Windows PG writeup with a different rhythm from Twiggy:
-                more local enum, more service abuse, and a real privesc stage.
+                The scan exposed SSH on 22, Mezzanine on 80, Salt transport on 4505 and 4506, and
+                the decisive salt-api service on 8000 with an `X-Upstream` header identifying
+                version 3000.1.
               </p>
               <div class="box-tags">
                 <span>OffSec</span>
-                <span>Windows</span>
-                <span>Draft</span>
+                <span>Linux</span>
+                <span>Salt</span>
               </div>
             </article>
 
-            <article class="box-card box-card-placeholder" data-tags="linux web">
+            <article class="box-card" data-tags="offsec salt root">
               <div class="box-card-top">
-                <span class="box-label">Reserved</span>
-                <span class="box-date">Queue</span>
+                <span class="box-label">Exploit path</span>
+                <span class="box-date">Root</span>
               </div>
-              <h3>Web-heavy Linux box</h3>
+              <h3>CVE-driven finish</h3>
               <p>
-                Another empty slot for a machine where the main challenge is deeper application
-                testing instead of quick service fingerprinting.
+                SaltStack CVE-2020-11651 and CVE-2020-11652 provide unauthenticated access to read
+                and write files. On Twiggy, that turns into root by modifying account access and
+                then logging in over SSH instead of relying on a fragile reverse shell.
               </p>
               <div class="box-tags">
-                <span>Linux</span>
-                <span>Web</span>
-                <span>Draft</span>
+                <span>OffSec</span>
+                <span>Salt</span>
+                <span>Root</span>
               </div>
             </article>
           </div>
@@ -467,50 +470,51 @@ ssh root@TARGET</code></pre>
         <section class="workflow" id="about">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Publishing rhythm</p>
-              <h2>Notes that stay useful after the solve</h2>
+              <p class="eyebrow">Method</p>
+              <h2>Why Twiggy is worth keeping in the notes</h2>
             </div>
             <p class="section-copy">
-              The extra cards below round the homepage out and make the site feel like a serious
-              study hub rather than a one-off template.
+              These cards capture the concrete reasons the machine was useful for OSCP prep and why
+              the writeup is organized the way it is.
             </p>
           </div>
 
           <div class="workflow-grid">
             <article class="workflow-card">
-              <h3>Writeup checklist</h3>
-              <p>Use the same post skeleton every time so your archive stays easy to compare.</p>
+              <h3>Enumeration signals</h3>
+              <p>The machine is a reminder that the obvious website is not always the right lead.</p>
               <ul class="workflow-list">
-                <li>Scan and summarize only the findings that mattered.</li>
-                <li>Explain the foothold in plain language before pasting commands.</li>
-                <li>End with one repeatable lesson worth reviewing later.</li>
+                <li>Port 80 showed Mezzanine, but it did not drive the compromise.</li>
+                <li>Ports 4505 and 4506 suggested Salt infrastructure before the exploit was chosen.</li>
+                <li>Port 8000 and its headers gave away the exact service and vulnerable version.</li>
               </ul>
             </article>
 
             <article class="workflow-card">
-              <h3>Friendly reading flow</h3>
+              <h3>Why SSH was the clean finish</h3>
               <p>
-                Tabs, concise summaries, and strong typography keep the site approachable for both
-                you and anyone else reading your posts.
+                Twiggy can tempt you into chasing command execution first, but the more stable route
+                is to use the Salt file-write primitive to enable clean authentication and then move
+                into SSH for a proper root shell.
               </p>
-              <div class="workflow-meter" aria-hidden="true">
-                <span style="--fill: 86%">Scanability</span>
-                <span style="--fill: 78%">Depth</span>
-                <span style="--fill: 91%">Reusability</span>
-              </div>
+              <ul class="workflow-list">
+                <li>Read and write capability is more valuable than a brittle callback shell.</li>
+                <li>Password-enabled SSH turns a service-level flaw into a stable operator session.</li>
+                <li>Once root is available through the service, local enum is no longer the main task.</li>
+              </ul>
             </article>
 
             <article class="workflow-card">
-              <h3>Box categories</h3>
+              <h3>Reference markers</h3>
               <p>
-                Leave room for different kinds of practice so your site grows naturally with your
-                prep strategy.
+                These are the identifiers that made the machine easy to triage and map to the right
+                exploit quickly.
               </p>
               <div class="category-pills">
-                <span>Linux privesc</span>
-                <span>Windows AD</span>
-                <span>Web exploitation</span>
-                <span>Buffer overflow notes</span>
+                <span>CVE-2020-11651</span>
+                <span>CVE-2020-11652</span>
+                <span>SaltStack 3000.1</span>
+                <span>Exploit-DB 48421</span>
               </div>
             </article>
           </div>
@@ -518,7 +522,7 @@ ssh root@TARGET</code></pre>
       </main>
 
       <footer class="site-footer">
-        <p>Rooted Notes is a custom OSCP prep blog concept built like a readable field notebook.</p>
+        <p>Rooted Notes currently publishes one real writeup: Twiggy from OffSec Playground Practice.</p>
         <a href="#top">Back to top</a>
       </footer>
     </div>
