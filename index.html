@@ -148,74 +148,75 @@
         <section class="featured" id="writeups">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Featured drop</p>
-              <h2>Sample box writeup</h2>
+              <p class="eyebrow">Featured case file</p>
+              <h2>Twiggy main writeup</h2>
             </div>
             <p class="section-copy">
-              The layout below is ready for your real writeups. For now, it includes one sample
-              HTB-style box with filler text so you can see how the reading flow works.
+              This first published post covers Twiggy from OffSec Proving Grounds Practice in a
+              brief, screenshot-free format: overview, enumeration, exploitation path, privilege
+              escalation, and lessons learned.
             </p>
           </div>
 
           <div class="featured-grid">
             <aside class="intel-card">
               <div class="intel-topline">
-                <span class="status-pill">Sample post</span>
-                <span class="difficulty-pill">Linux / Medium</span>
+                <span class="status-pill">Published writeup</span>
+                <span class="difficulty-pill">PG Practice / Easy</span>
               </div>
 
-              <h3>HTB Atlas</h3>
+              <h3>Twiggy</h3>
               <p class="intel-summary">
-                A fictional placeholder target used to demo the first writeup card. Swap this
-                content with your real notes once you start publishing your own box walkthroughs.
+                Twiggy is a Linux OffSec practice box where the key move is noticing that the real
+                attack surface is not the CMS on port 80, but the Salt API exposed on port 8000.
               </p>
 
               <dl class="meta-grid">
                 <div>
                   <dt>Platform</dt>
-                  <dd>Hack The Box</dd>
+                  <dd>OffSec PG Practice</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
-                  <dd>Web enum + Linux privesc</dd>
+                  <dd>Service fingerprinting + Salt abuse</dd>
                 </div>
                 <div>
                   <dt>Status</dt>
-                  <dd>User + root captured</dd>
+                  <dd>Direct root access</dd>
                 </div>
                 <div>
                   <dt>Published</dt>
-                  <dd>March 27, 2026</dd>
+                  <dd>April 3, 2026</dd>
                 </div>
               </dl>
 
               <div class="chain-card">
                 <p class="chain-title">Attack chain</p>
                 <ul class="chain-list">
-                  <li>Port scan reveals HTTP and SSH.</li>
-                  <li>Subdirectory fuzzing exposes a dev panel.</li>
-                  <li>Weak upload validation leads to foothold.</li>
-                  <li>Sudo misconfiguration hands over root.</li>
+                  <li>Scan highlights SSH, Mezzanine, Salt ports, and a second web service.</li>
+                  <li>Header inspection on port 8000 reveals salt-api 3000.1.</li>
+                  <li>Unauthenticated SaltStack abuse grants file read and file write as root.</li>
+                  <li>Stable access comes from writing root SSH access rather than chasing a shell.</li>
                 </ul>
               </div>
 
               <div class="tool-badges">
-                <span>`nmap`</span>
-                <span>`ffuf`</span>
-                <span>`linpeas`</span>
-                <span>`sudo -l`</span>
+                <span>nmap</span>
+                <span>curl</span>
+                <span>ssh</span>
+                <span>searchsploit</span>
               </div>
             </aside>
 
             <article class="writeup-card">
               <div class="writeup-header">
                 <div>
-                  <p class="eyebrow">Walkthrough tabs</p>
-                  <h3>Readable by default, deep when you need it</h3>
+                  <p class="eyebrow">Writeup tabs</p>
+                  <h3>Twiggy is mostly about noticing the right service early</h3>
                 </div>
                 <p>
-                  Each section keeps the workflow tight so readers can skim the path quickly or
-                  slow down and study specific steps.
+                  The box is short once the Salt service is identified, so the value here is less
+                  about grinding and more about disciplined enumeration and choosing a stable finish.
                 </p>
               </div>
 
@@ -251,7 +252,7 @@
                   aria-controls="tab-foothold"
                   data-tab-target="foothold"
                 >
-                  Initial Access
+                  Exploitation
                 </button>
                 <button
                   class="tab-button"
@@ -285,20 +286,22 @@
                   aria-labelledby="tab-overview-button"
                 >
                   <p>
-                    Atlas is a sample HTB-style Linux machine included as placeholder content for
-                    your first blog entry. The point of this section is to show how your future
-                    posts can open with a fast summary before diving into the full exploit chain.
+                    Twiggy is an easy Linux machine from OffSec Proving Grounds Practice. The high
+                    level path is simple: find the Salt API on the less obvious web port, confirm
+                    the exposed version, and turn that unauthenticated access into a stable root
+                    login.
                   </p>
                   <p>
-                    In a real writeup, this block is a good place for box metadata, a one-paragraph
-                    path summary, and a short note about what made the machine interesting from an
-                    OSCP perspective.
+                    What makes it a useful prep box is that it rewards careful service enumeration.
+                    Port 80 looks like the natural first stop, but port 8000 is where the real
+                    signal lives, and once that clue is read correctly the rest of the machine
+                    becomes very straightforward.
                   </p>
                   <div class="snippet-card">
-                    <p class="snippet-label">Opening command snapshot</p>
-                    <pre><code>nmap -sCV -T4 10.10.10.120
-ffuf -u http://atlas.htb/FUZZ -w common.txt
-ssh dev@atlas.htb</code></pre>
+                    <p class="snippet-label">Quick recon snapshot</p>
+                    <pre><code>nmap -p- -sC -sV TARGET
+curl -i http://TARGET:8000/anything
+ssh root@TARGET</code></pre>
                   </div>
                 </section>
 
@@ -310,16 +313,17 @@ ssh dev@atlas.htb</code></pre>
                   hidden
                 >
                   <p>
-                    Enumeration starts with the usual network sweep, but the writeup layout keeps
-                    the noise under control by separating raw findings from the actual signals that
-                    mattered. That way readers can understand your decision-making instead of just
-                    copying terminal output.
+                    A full scan is worth it here because Twiggy exposes more than the standard
+                    SSH-and-web combination. The useful ports are 22, 80, 4505, 4506, and 8000,
+                    with 80 presenting a Mezzanine site and 4505/4506 hinting at Salt
+                    infrastructure behind the scenes.
                   </p>
                   <p>
-                    Filler text example: a web service responds with a clean landing page, robots
-                    hints at a hidden directory, and directory brute forcing exposes a development
-                    area with an upload endpoint. A note under this section could explain why you
-                    prioritized the web path instead of chasing SSH immediately.
+                    Port 80 is mostly a distraction. It is worth checking for obvious CMS issues,
+                    but the better lead is port 8000, which returns JSON-like output and exposes an
+                    `X-Upstream` header showing `salt-api/3000-1`. Once that version string is in
+                    hand, the box narrows quickly toward a known SaltStack issue rather than a long
+                    web-app hunt.
                   </p>
                 </section>
 
@@ -331,15 +335,16 @@ ssh dev@atlas.htb</code></pre>
                   hidden
                 >
                   <p>
-                    The placeholder foothold here comes from weak file validation in the dev panel.
-                    In your real posts, this section can hold the exact exploit steps, screenshots,
-                    payload notes, and the small troubleshooting details that usually get lost in
-                    rushed notes.
+                    The exploitation path is a SaltStack authentication bypass and remote code
+                    execution issue affecting the exposed version. In practice, the most reliable
+                    value is not a flashy shell, but the ability to read and write files on the box
+                    as the Salt master.
                   </p>
                   <p>
-                    Because the UI is built around cards instead of one long stream, you can keep
-                    the exploit story readable even when you start adding command output, payload
-                    snippets, or screenshots for proof.
+                    Reverse-shell attempts are not always the cleanest route on Twiggy. A steadier
+                    approach is to use the file-write capability to place a trusted SSH key or
+                    otherwise create a valid root login path, then move to SSH for a stable,
+                    interactive session.
                   </p>
                 </section>
 
@@ -351,14 +356,15 @@ ssh dev@atlas.htb</code></pre>
                   hidden
                 >
                   <p>
-                    Once a shell lands, the sample path pivots into routine Linux enumeration. A
-                    lightly misconfigured sudo entry allows a custom maintenance script to run as
-                    root, giving a clean privilege escalation route for the purposes of this demo.
+                    Twiggy does not really have a traditional privilege escalation stage. The Salt
+                    weakness effectively lands in a root context already, so the "privesc" work is
+                    really about converting that power into a clean, persistent root shell.
                   </p>
                   <p>
-                    This is where your real blog can shine: store the privesc path in plain English,
-                    explain the logic behind the escalation, and leave yourself a quick exam-ready
-                    reminder for similar patterns later.
+                    That distinction matters. Instead of spending time on local enum out of habit,
+                    it makes more sense to recognize that the service itself is the privilege
+                    boundary failure. Once SSH access as root is established, the machine is
+                    functionally complete.
                   </p>
                 </section>
 
@@ -370,14 +376,14 @@ ssh dev@atlas.htb</code></pre>
                   hidden
                 >
                   <p>
-                    The final section turns the box into a reusable lesson instead of a one-time
-                    solve. That matters a lot for OSCP prep because the real value is not just
-                    rooting the target, but recognizing the pattern faster the next time.
+                    Twiggy is a good reminder that easy boxes still teach useful habits. The solve
+                    is short, but the lesson is strong: secondary services and response headers can
+                    matter more than the first website you open.
                   </p>
                   <ul class="lesson-list">
-                    <li>Document why you chose one branch of enumeration over another.</li>
-                    <li>Summarize the exploit chain in one sentence for quick review.</li>
-                    <li>Capture one lesson for foothold and one for privilege escalation.</li>
+                    <li>Enumerate every open port before committing to the obvious web surface.</li>
+                    <li>When a version string appears, stop and validate it against known flaws.</li>
+                    <li>Prefer stable access like SSH over brittle reverse shells when you already have file write.</li>
                   </ul>
                 </section>
               </div>
@@ -388,70 +394,70 @@ ssh dev@atlas.htb</code></pre>
         <section class="archive" id="archive">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Box board</p>
-              <h2>Archive-ready card layout</h2>
+              <p class="eyebrow">Case board</p>
+              <h2>Current published entry</h2>
             </div>
             <p class="section-copy" id="filter-status" aria-live="polite">
-              Showing all cards. Use the filters to preview how your future archive can be grouped.
+              Showing the current writeup card and future slots for later PG or HTB notes.
             </p>
           </div>
 
           <div class="filter-row" role="toolbar" aria-label="Archive filters">
             <button class="filter-chip is-active" type="button" data-filter="all">All</button>
-            <button class="filter-chip" type="button" data-filter="htb">HTB</button>
+            <button class="filter-chip" type="button" data-filter="offsec">OffSec</button>
             <button class="filter-chip" type="button" data-filter="linux">Linux</button>
-            <button class="filter-chip" type="button" data-filter="windows">Windows</button>
-            <button class="filter-chip" type="button" data-filter="oscp-like">OSCP-like</button>
+            <button class="filter-chip" type="button" data-filter="easy">Easy</button>
+            <button class="filter-chip" type="button" data-filter="salt">Salt</button>
           </div>
 
           <div class="archive-grid">
-            <article class="box-card" data-tags="htb linux oscp-like">
+            <article class="box-card" data-tags="offsec linux easy salt">
               <div class="box-card-top">
-                <span class="box-label">Live sample</span>
-                <span class="box-date">Mar 2026</span>
+                <span class="box-label">Live writeup</span>
+                <span class="box-date">Apr 2026</span>
               </div>
-              <h3>HTB Atlas</h3>
+              <h3>Twiggy</h3>
               <p>
-                Sample filler writeup card for your first post. A clean way to preview a box,
-                stack tags, and route the reader into the full breakdown.
+                Easy Linux PG machine where the decisive clue is Salt API exposure on port 8000,
+                leading to direct root access without a separate local privesc chain.
               </p>
               <div class="box-tags">
-                <span>HTB</span>
+                <span>OffSec</span>
                 <span>Linux</span>
-                <span>OSCP-like</span>
+                <span>Salt</span>
               </div>
             </article>
 
-            <article class="box-card box-card-placeholder" data-tags="windows ad oscp-like">
+            <article class="box-card box-card-placeholder" data-tags="offsec windows">
               <div class="box-card-top">
                 <span class="box-label">Reserved</span>
                 <span class="box-date">Next slot</span>
               </div>
-              <h3>Windows AD chain</h3>
+              <h3>Windows note</h3>
               <p>
-                Keep one card style ready for lab posts that focus on foothold, relay, movement,
-                and privilege escalation in an Active Directory path.
+                Leave room for a future Windows PG writeup with a different rhythm from Twiggy:
+                more local enum, more service abuse, and a real privesc stage.
               </p>
               <div class="box-tags">
+                <span>OffSec</span>
                 <span>Windows</span>
-                <span>AD</span>
                 <span>Draft</span>
               </div>
             </article>
 
-            <article class="box-card box-card-placeholder" data-tags="htb windows">
+            <article class="box-card box-card-placeholder" data-tags="linux web">
               <div class="box-card-top">
                 <span class="box-label">Reserved</span>
                 <span class="box-date">Queue</span>
               </div>
-              <h3>Client-side foothold</h3>
+              <h3>Web-heavy Linux box</h3>
               <p>
-                Another placeholder slot for when you want the archive to show a fuller mix of web,
-                Windows, and standalone OSCP-style practice boxes.
+                Another empty slot for a machine where the main challenge is deeper application
+                testing instead of quick service fingerprinting.
               </p>
               <div class="box-tags">
-                <span>HTB</span>
-                <span>Windows</span>
+                <span>Linux</span>
+                <span>Web</span>
                 <span>Draft</span>
               </div>
             </article>
